@@ -5,8 +5,8 @@ import LanguageProvider from "./components/LanguageProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://romalabs.xyz"),
-  title: "Roma Labs | Diseño y desarrollo web",
-  description: "Diseñamos landing pages y sitios web modernos para negocios de Tampico, Ciudad Madero y Altamira",
+  title: "Roma Labs | Páginas web y videos promocionales",
+  description: "Páginas web y videos promocionales para impulsar negocios de Tampico, Ciudad Madero y Altamira. Precios de lanzamiento.",
   alternates: {
     canonical: "/",
   },

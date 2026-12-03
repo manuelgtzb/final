@@ -1751,3 +1751,126 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .floatingMail { animation: none; }
 }
+
+/* Etiqueta de lanzamiento en el hero */
+.heroLaunch {
+  display: inline-block;
+  margin: -14px 0 30px;
+  padding: 9px 18px;
+  border: 1px solid rgba(215, 170, 85, 0.55);
+  border-radius: 999px;
+  background: rgba(215, 170, 85, 0.1);
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.heroLaunch:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+/* Grupos de precios (Páginas web / Videos) */
+.pricingGroup {
+  max-width: 1250px;
+  margin: 0 auto 44px;
+}
+
+.pricingGroupVideo {
+  margin-top: 110px;
+  padding-top: 70px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pricingGroup .sectionTag {
+  margin-bottom: 12px;
+}
+
+.pricingGroup h3 {
+  margin: 0;
+  color: var(--white);
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.pricingGroup h3 span {
+  color: var(--gold-light);
+}
+
+/* Descuento de lanzamiento en tarjetas */
+.priceLaunch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.launchBadge {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(215, 170, 85, 0.16);
+  border: 1px solid rgba(215, 170, 85, 0.5);
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.priceLaunch s {
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 15px;
+  text-decoration-thickness: 2px;
+}
+
+.priceCard .priceRow {
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.priceCard .priceRow strong {
+  font-size: 34px;
+}
+
+.priceFrom,
+.pricePeriod {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.priceUsd {
+  margin: 0 0 26px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.promoExtra {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .pricingGroup {
+    margin-bottom: 36px;
+  }
+
+  .pricingGroupVideo {
+    margin-top: 80px;
+    padding-top: 50px;
+  }
+
+  .pricingGroup h3 {
+    font-size: 25px;
+  }
+}
+
+.popularBadge {
+  white-space: nowrap;
+}

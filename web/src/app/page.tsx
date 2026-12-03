@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Brain, CreditCard, Languages, MonitorDot, ShoppingCart } from "lucide-react";
+import { CalendarCheck, Clapperboard, CreditCard, Languages, MonitorDot } from "lucide-react";
 import ContactForm from "./components/ContactForm";
 import { useLanguage } from "./components/LanguageProvider";
 import Reviews from "./components/Reviews";
 import { translations } from "./translations";
 
-const serviceIcons = [CreditCard, MonitorDot, ShoppingCart, Brain];
+const serviceIcons = [CreditCard, MonitorDot, Clapperboard, CalendarCheck];
 
 const projects = [
   { image: "/Nortama.png", url: "https://demo-landpage.netlify.app/" },
@@ -15,11 +15,32 @@ const projects = [
   { image: "/calendario.png", url: "https://calendario-chi-orpin.vercel.app/" },
 ];
 
-const prices = [
-  { priceMx: "$4,500 MXN", priceUsd: "$280 USD", popular: false },
-  { priceMx: "$8,500 MXN", priceUsd: "$500 USD", popular: true },
-  { priceMx: "From $15,000 MXN", priceUsd: "From $870 USD", popular: false },
-] as const;
+type Price = {
+  priceMx: string;
+  priceUsd: string;
+  oldPriceMx: string;
+  from?: boolean;
+  monthly?: boolean;
+  badge?: "popular" | "bestValue";
+};
+
+// Precios de lanzamiento (con descuento) y precio regular tachado
+const webPrices: Price[] = [
+  { priceMx: "$1,999 MXN", priceUsd: "$115 USD", oldPriceMx: "$2,800 MXN" },
+  { priceMx: "$3,499 MXN", priceUsd: "$199 USD", oldPriceMx: "$4,900 MXN", badge: "popular" },
+  { priceMx: "$6,999 MXN", priceUsd: "$399 USD", oldPriceMx: "$9,900 MXN", from: true },
+];
+
+const videoPrices: Price[] = [
+  { priceMx: "$600 MXN", priceUsd: "$35 USD", oldPriceMx: "$850 MXN" },
+  { priceMx: "$2,000 MXN", priceUsd: "$115 USD", oldPriceMx: "$2,800 MXN", monthly: true, badge: "popular" },
+  { priceMx: "$3,600 MXN", priceUsd: "$205 USD", oldPriceMx: "$5,100 MXN", monthly: true, badge: "bestValue" },
+];
+
+const discountPercent = (price: string, oldPrice: string) => {
+  const toNumber = (value: string) => Number(value.replace(/[^0-9]/g, ""));
+  return Math.round((1 - toNumber(price) / toNumber(oldPrice)) * 100);
+};
 
 const CONTACT_EMAIL = "supportromalabs@gmail.com";
 
@@ -31,7 +52,36 @@ export default function Home() {
   const { language, toggleLanguage } = useLanguage();
   const t = translations[language];
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${encodeURIComponent(t.mailButton.subject)}&body=${encodeURIComponent(t.mailButton.body)}`;
-  const localizedPrice = (price: string) => language === "es" ? price.replace("From", "Desde") : price;
+
+  const renderPlans = (
+    plans: readonly { name: string; description: string; features: readonly string[] }[],
+    planPrices: Price[],
+  ) => (
+    <div className="pricingGrid">
+      {plans.map((plan, index) => {
+        const price = planPrices[index];
+        const highlighted = Boolean(price.badge);
+        return (
+          <article className={`priceCard ${highlighted ? "popular" : ""}`} key={plan.name}>
+            {price.badge && <span className="popularBadge">{price.badge === "popular" ? t.pricing.popular : t.pricing.bestValue}</span>}
+            <h3>{plan.name}</h3><p className="priceDescription">{plan.description}</p>
+            <div className="priceLaunch">
+              <span className="launchBadge">{t.pricing.launchBadge} -{discountPercent(price.priceMx, price.oldPriceMx)}%</span>
+              <s aria-label={`${t.pricing.regular}: ${price.oldPriceMx}`}>{price.oldPriceMx}</s>
+            </div>
+            <div className="priceRow">
+              {price.from && <span className="priceFrom">{t.pricing.from}</span>}
+              <strong>{price.priceMx}</strong>
+              {price.monthly && <span className="pricePeriod">{t.pricing.perMonth}</span>}
+            </div>
+            <p className="priceUsd">{t.pricing.or} {price.priceUsd}{price.monthly ? t.pricing.perMonth : ""}</p>
+            <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+            <a href="#contact" className="priceButton">{t.pricing.quote}</a>
+          </article>
+        );
+      })}
+    </div>
+  );
 
   return (
     <main className="page">
@@ -64,6 +114,7 @@ export default function Home() {
         <div className="heroContent">
           <h1><span>{t.hero.lineOne}</span>{t.hero.lineTwo}<strong>{t.hero.lineThree}</strong></h1>
           <p>{t.hero.subtitle}</p>
+          <a href="#prices" className="heroLaunch">{t.hero.launch} →</a>
           <div className="heroActions">
             <a href="#contact" className="btnPrimary">{t.hero.primaryAction} <span>→</span></a>
             <a href="#projects" className="btnSecondary">{t.hero.secondaryAction}</a>
@@ -137,26 +188,22 @@ export default function Home() {
             <span className="promoPlan">{t.pricing.promo.plan}</span>
             <strong className="promoPrice">{t.pricing.promo.price}</strong>
             <s className="promoOldPrice">{t.pricing.promo.oldPrice}</s>
+            <span className="promoExtra">{t.pricing.promo.extra}</span>
           </span>
           <span className="promoCta">{t.pricing.promo.cta} →</span>
         </a>
 
-        <div className="pricingGrid">
-          {t.pricing.plans.map((plan, index) => {
-            const price = prices[index];
-            return (
-              <article className={`priceCard ${price.popular ? "popular" : ""}`} key={plan.name}>
-                {price.popular && <span className="popularBadge">{t.pricing.popular}</span>}
-                <h3>{plan.name}</h3><p className="priceDescription">{plan.description}</p>
-                <div className="priceRow">
-                  <strong>{localizedPrice(price.priceMx)}</strong><span>{t.pricing.or}</span><strong>{localizedPrice(price.priceUsd)}</strong>
-                </div>
-                <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-                <a href="#contact" className="priceButton">{t.pricing.quote}</a>
-              </article>
-            );
-          })}
+        <div className="pricingGroup">
+          <p className="sectionTag">{t.pricing.webGroup.tag}</p>
+          <h3>{t.pricing.webGroup.title} <span>{t.pricing.webGroup.titleAccent}</span></h3>
         </div>
+        {renderPlans(t.pricing.plans, webPrices)}
+
+        <div className="pricingGroup pricingGroupVideo">
+          <p className="sectionTag">{t.pricing.videoGroup.tag}</p>
+          <h3>{t.pricing.videoGroup.title} <span>{t.pricing.videoGroup.titleAccent}</span></h3>
+        </div>
+        {renderPlans(t.pricing.videoPlans, videoPrices)}
 
         <Reviews />
         <ContactForm />
