@@ -3,7 +3,13 @@ export type Language = "en" | "es";
 export const translations = {
   en: {
     language: { switchLabel: "Cambiar idioma a español", switchTitle: "Ver sitio en español" },
-    nav: { home: "Home", services: "Services", projects: "Projects", prices: "Prices", reviews: "Reviews", contact: "Contact" },
+    nav: { label: "Sections", webs: "Websites", videos: "Videos", home: "Home", contact: "Contact" },
+    selector: { title: "What service are you looking for?", webs: "Websites", videos: "Promotional Videos", close: "Close" },
+    videosPage: {
+      tag: "PROMOTIONAL VIDEOS", title: "Videos that make", titleAccent: "your business stand out.",
+      intro: "Short videos for Reels, TikTok and ads, made to show what you do and bring you customers. Full section coming soon.",
+      cta: "Request your video",
+    },
     hero: {
       lineOne: "A WEBSITE", lineTwo: "THAT WORKS", lineThree: "WHILE YOU SLEEP",
       subtitle: "Websites and promotional videos that move your business forward.", primaryAction: "Let's work together", secondaryAction: "View showcase",
@@ -80,7 +86,13 @@ export const translations = {
   },
   es: {
     language: { switchLabel: "Switch language to English", switchTitle: "View site in English" },
-    nav: { home: "Inicio", services: "Servicios", projects: "Proyectos", prices: "Precios", reviews: "Reseñas", contact: "Contacto" },
+    nav: { label: "Secciones", webs: "Webs", videos: "Videos", home: "Inicio", contact: "Contacto" },
+    selector: { title: "¿Qué servicio buscas?", webs: "Páginas web", videos: "Videos promocionales", close: "Cerrar" },
+    videosPage: {
+      tag: "VIDEOS PROMOCIONALES", title: "Videos que hacen", titleAccent: "destacar tu negocio.",
+      intro: "Videos cortos para Reels, TikTok y anuncios, pensados para mostrar lo que haces y atraer clientes. Muy pronto, la sección completa.",
+      cta: "Pide tu video",
+    },
     hero: {
       lineOne: "UN SITIO WEB", lineTwo: "QUE TRABAJA", lineThree: "MIENTRAS DUERMES",
       subtitle: "Páginas web y videos promocionales que impulsan tu negocio.", primaryAction: "Trabajemos juntos", secondaryAction: "Ver proyectos",
