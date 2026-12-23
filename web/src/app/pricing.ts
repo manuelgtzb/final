@@ -26,5 +26,7 @@ export const discountPercent = (price: string, oldPrice: string) => {
 };
 
 export const CONTACT_EMAIL = "supportromalabs@gmail.com";
+export const WHATSAPP_USER = "manuelgbet";
+export const whatsappUrl = (message: string) => `https://wa.me/${WHATSAPP_USER}?text=${encodeURIComponent(message)}`;
 export const INSTAGRAM_URL = "https://www.instagram.com/romalabs_/";
 export const TIKTOK_URL = "https://www.tiktok.com/@romalabss";

@@ -82,7 +82,7 @@ export const translations = {
       success: "Valid form. The next step is to connect it to the API.",
     },
     footer: { copyright: "© 2026 Roma Digital. All rights reserved.", emailLabel: "Email" },
-    mailButton: { label: "Email me for a quote", subject: "Quote request - Roma Labs", body: "Hi Roma Labs,\n\nI'd like a quote for a website / promotional videos.\n\nBusiness name:\nWhat I need:\nEstimated budget:\n\nThanks!" },
+    whatsapp: { label: "Chat on WhatsApp", message: "Hi, I need RomaLabs' services.", interest: "I'm interested in:" },
   },
   es: {
     language: { switchLabel: "Switch language to English", switchTitle: "View site in English" },
@@ -165,6 +165,6 @@ export const translations = {
       success: "Formulario válido. El siguiente paso es conectarlo con la API.",
     },
     footer: { copyright: "© 2026 Roma Digital. Todos los derechos reservados.", emailLabel: "Correo electrónico" },
-    mailButton: { label: "Escríbeme para pedir una cotización", subject: "Solicitud de cotización - Roma Labs", body: "Hola Roma Labs,\n\nMe gustaría solicitar una cotización para una página web / videos promocionales.\n\nNombre del negocio:\nQué necesito:\nPresupuesto estimado:\n\n¡Gracias!" },
+    whatsapp: { label: "Escríbeme por WhatsApp", message: "Hola, necesito los servicios de RomaLabs.", interest: "Me interesa:" },
   },
 } as const;

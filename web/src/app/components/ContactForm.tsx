@@ -118,7 +118,7 @@ export default function ContactForm() {
         <div className="contactFields">
           <label>
             {t.email}
-            <input name="email" type="email" placeholder="you@email.com" maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required={!phone.trim()} />
+            <input name="email" type="email" placeholder={formT.emailPlaceholder} maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required={!phone.trim()} />
           </label>
           <label>
             {t.phone}
@@ -134,11 +134,11 @@ export default function ContactForm() {
         <div className={styles.budgetFields}>
           <label>
             {formT.budget}
-            <input name="budget" type="number" min="0.01" max="100000000" step="0.01" placeholder="300" required />
+            <input name="budget" type="number" min="0.01" max="100000000" step="0.01" placeholder="2000" required />
           </label>
           <label>
             {formT.currency}
-            <select name="currency" defaultValue="USD" required>
+            <select name="currency" defaultValue="MXN" required>
               <option value="MXN">MXN</option>
               <option value="USD">USD</option>
             </select>

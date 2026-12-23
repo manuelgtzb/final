@@ -2,6 +2,7 @@ import type { Language } from "../translations";
 
 export const contactFormTranslations: Record<Language, {
   budget: string;
+  emailPlaceholder: string;
   currency: string;
   sending: string;
   success: string;
@@ -14,6 +15,7 @@ export const contactFormTranslations: Record<Language, {
 }> = {
   en: {
     budget: "ESTIMATED BUDGET",
+    emailPlaceholder: "you@email.com",
     currency: "CURRENCY",
     sending: "SENDING...",
     success: "Your project request was sent successfully.",
@@ -26,6 +28,7 @@ export const contactFormTranslations: Record<Language, {
   },
   es: {
     budget: "PRESUPUESTO ESTIMADO",
+    emailPlaceholder: "tu@correo.com",
     currency: "MONEDA",
     sending: "ENVIANDO...",
     success: "Tu solicitud de proyecto se envió correctamente.",

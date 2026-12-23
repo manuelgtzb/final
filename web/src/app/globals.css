@@ -1118,9 +1118,11 @@ a {
 }
 
 .footer {
-  padding: 0 60px 36px;
-  max-width: 1250px;
-  margin: 0 auto;
+  /* Ocupa todo el ancho de la pantalla; el contenido se alinea con las secciones */
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 44px max(112px, calc((100vw - 1250px) / 2)) 44px max(60px, calc((100vw - 1250px) / 2)); /* a la derecha deja libre el botón de WhatsApp */
 
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1128,6 +1130,14 @@ a {
   gap: 30px;
 
   background: #08090b;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(215, 170, 85, 0.4), transparent);
 }
 
 .footerLogo img {
@@ -1145,7 +1155,7 @@ a {
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 14px;
 }
 
 .footerSocials a {
@@ -1170,6 +1180,7 @@ a {
   }
 
   .footer {
+    padding: 44px 24px 96px;
     grid-template-columns: 1fr;
     justify-items: center;
     text-align: center;
@@ -1220,7 +1231,7 @@ a {
   }
 
   .footer {
-    padding: 0 24px 34px;
+    padding: 40px 24px 96px; /* deja libre el botón de WhatsApp */
   }
 
   .footerLogo img {
@@ -1708,7 +1719,7 @@ a {
 }
 
 /* Botón flotante de correo */
-.floatingMail {
+.floatingWhatsapp {
   position: fixed;
   right: 24px;
   bottom: 24px;
@@ -1719,28 +1730,28 @@ a {
   border-radius: 50%;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(215, 170, 85, 0.5);
   transition: transform 0.25s ease;
-  animation: mailPulse 2.6s ease-out infinite;
+  animation: whatsappPulse 2.6s ease-out infinite;
 }
 
-.floatingMail img {
+.floatingWhatsapp img {
   width: 100%;
   height: 100%;
   display: block;
   border-radius: 50%;
 }
 
-.floatingMail:hover {
+.floatingWhatsapp:hover {
   transform: scale(1.08);
 }
 
-@keyframes mailPulse {
+@keyframes whatsappPulse {
   0% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(215, 170, 85, 0.5); }
   70% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 16px rgba(215, 170, 85, 0); }
   100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(215, 170, 85, 0); }
 }
 
 @media (max-width: 620px) {
-  .floatingMail {
+  .floatingWhatsapp {
     right: 16px;
     bottom: 16px;
     width: 56px;
@@ -1749,7 +1760,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floatingMail { animation: none; }
+  .floatingWhatsapp { animation: none; }
 }
 
 /* Etiqueta de lanzamiento en el hero */
@@ -2089,6 +2100,10 @@ a {
 }
 
 /* Sección de videos */
+.videosPage {
+  overflow-x: clip; /* con "hidden" no funciona el carrusel fijo de trabajos */
+}
+
 .videosPage section {
   font-family: var(--font-videos), Arial, Helvetica, sans-serif;
 }

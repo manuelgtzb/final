@@ -3,6 +3,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Language } from "../translations";
 
+// Al entrar, el sitio siempre abre en español. Si la persona elige inglés,
+// se recuerda solo mientras tenga abierta la pestaña.
 const STORAGE_KEY = "roma-digital-language";
 
 type LanguageContextValue = {
@@ -16,7 +18,7 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
   const [language, setLanguage] = useState<Language>("es");
 
   useEffect(() => {
-    const savedLanguage = window.localStorage.getItem(STORAGE_KEY);
+    const savedLanguage = window.sessionStorage.getItem(STORAGE_KEY);
     if (savedLanguage !== "en" && savedLanguage !== "es") return;
 
     const restoreLanguage = window.setTimeout(() => setLanguage(savedLanguage), 0);
@@ -30,7 +32,7 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
   function toggleLanguage() {
     setLanguage((currentLanguage) => {
       const nextLanguage = currentLanguage === "en" ? "es" : "en";
-      window.localStorage.setItem(STORAGE_KEY, nextLanguage);
+      window.sessionStorage.setItem(STORAGE_KEY, nextLanguage);
       return nextLanguage;
     });
   }
