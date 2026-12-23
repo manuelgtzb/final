@@ -1,5 +1,6 @@
 "use client";
 
+import BackgroundVideo from "../components/BackgroundVideo";
 import ContactForm from "../components/ContactForm";
 import { useLanguage } from "../components/LanguageProvider";
 import PlanGrid from "../components/PlanGrid";
@@ -14,13 +15,14 @@ export default function VideosPage() {
   const t = translations[language];
 
   return (
-    <main className="page">
+    <main className="page videosPage">
       <SiteHeader active="videos" />
 
       <section className="hero videosHero">
+        <BackgroundVideo src="/RomaLabs_Breakdown.mp4" poster="/selector-videos.webp" />
         <div className="heroContent">
           <p className="sectionTag">{t.videosPage.tag}</p>
-          <h1>{t.videosPage.title}<strong>{t.videosPage.titleAccent}</strong></h1>
+          <h1>{t.videosPage.title} <strong>{t.videosPage.titleAccent}</strong></h1>
           <p>{t.videosPage.intro}</p>
           <div className="heroActions">
             <a href="#prices" className="btnPrimary">{t.videosPage.cta} <span>→</span></a>

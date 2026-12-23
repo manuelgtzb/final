@@ -2088,27 +2088,72 @@ a {
   }
 }
 
-/* Inicio provisional de la sección de videos */
+/* Sección de videos */
+.videosPage section {
+  font-family: var(--font-videos), Arial, Helvetica, sans-serif;
+}
+
 .videosHero {
+  position: relative;
+  overflow: hidden;
+  background: #08090b;
+}
+
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+}
+
+.videosHero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   background:
-    linear-gradient(
-      90deg,
-      rgba(5, 5, 5, 0.97) 0%,
-      rgba(5, 5, 5, 0.85) 35%,
-      rgba(5, 5, 5, 0.35) 70%,
-      rgba(5, 5, 5, 0.2) 100%
-    ),
-    url("/selector-videos.webp");
-  background-size: cover;
-  background-position: center right;
+    linear-gradient(0deg, #08090b 0%, rgba(8, 9, 11, 0) 22%),
+    linear-gradient(90deg, rgba(5, 5, 5, 0.9) 0%, rgba(5, 5, 5, 0.68) 40%, rgba(5, 5, 5, 0.15) 80%);
 }
 
-.videosHero h1 {
-  font-size: clamp(38px, 5vw, 66px);
+.videosHero .heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
 }
 
-.videosHero h1 strong {
+.videosHero .heroContent .sectionTag {
+  margin: 0 0 20px;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+.videosHero .heroContent h1 {
+  color: var(--white);
+  font-size: clamp(36px, 4.6vw, 64px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.videosHero .heroContent h1 strong {
+  margin: 0;
   color: var(--gold-light);
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.videosHero .heroContent p:not(.sectionTag) {
+  max-width: 540px;
+  margin: 26px 0 36px;
+  color: #c9c9c9;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.65;
 }
 
 .selectorOption img[src="/selector-webs.png"] {

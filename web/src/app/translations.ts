@@ -6,8 +6,8 @@ export const translations = {
     nav: { label: "Sections", webs: "Websites", videos: "Videos", home: "Home", contact: "Contact" },
     selector: { title: "What service are you looking for?", webs: "Websites", videos: "Promotional Videos", close: "Close" },
     videosPage: {
-      tag: "PROMOTIONAL VIDEOS", title: "Videos that make", titleAccent: "your business stand out.",
-      intro: "Short videos for Reels, TikTok and ads, made to show what you do and bring you customers. Full section coming soon.",
+      tag: "CGI & VFX", title: "Videos that make", titleAccent: "your business stand out.",
+      intro: "We create 3D scenes and visual effects that show your product in ways a camera can't. Ready for Reels, TikTok and ads.",
       cta: "Request your video",
     },
     hero: {
@@ -89,8 +89,8 @@ export const translations = {
     nav: { label: "Secciones", webs: "Webs", videos: "Videos", home: "Inicio", contact: "Contacto" },
     selector: { title: "¿Qué servicio buscas?", webs: "Páginas web", videos: "Videos promocionales", close: "Cerrar" },
     videosPage: {
-      tag: "VIDEOS PROMOCIONALES", title: "Videos que hacen", titleAccent: "destacar tu negocio.",
-      intro: "Videos cortos para Reels, TikTok y anuncios, pensados para mostrar lo que haces y atraer clientes. Muy pronto, la sección completa.",
+      tag: "CGI & VFX", title: "Videos que hacen", titleAccent: "destacar tu negocio.",
+      intro: "Creamos escenas 3D y efectos visuales que muestran tu producto como una cámara no puede. Listos para Reels, TikTok y anuncios.",
       cta: "Pide tu video",
     },
     hero: {
