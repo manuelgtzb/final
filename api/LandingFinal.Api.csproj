@@ -7,4 +7,10 @@
     <UserSecretsId>LandingFinal.Api-RomaLabs</UserSecretsId>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Remove="Legal\terms.json" />
+    <EmbeddedResource Include="Legal\terms.json" LogicalName="terms.json" />
+    <EmbeddedResource Include="Legal\logo.jpg" LogicalName="logo.jpg" />
+  </ItemGroup>
+
 </Project>

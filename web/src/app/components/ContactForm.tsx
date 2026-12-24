@@ -4,16 +4,11 @@ import { useRef, useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 import { translations } from "../translations";
 import { contactFormTranslations } from "./contactFormTranslations";
+import Turnstile from "./Turnstile";
 import styles from "./ContactForm.module.css";
 
 type SubmissionStatus = "idle" | "sending" | "success" | "error";
 type ContactResponse = { success?: boolean; code?: string; message?: string };
-
-declare global {
-  interface Window {
-    turnstile?: { reset: (widgetId?: string) => void };
-  }
-}
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
@@ -103,7 +98,6 @@ export default function ContactForm() {
 
   return (
     <section id="contact" className="contactFormSection">
-      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
       <div className="contactFormHeader">
         <p className="sectionTag">{t.tag}</p>
         <h2>{t.title} <span>{t.titleAccent}</span></h2>
@@ -146,7 +140,7 @@ export default function ContactForm() {
         </div>
 
         <div className={styles.turnstile}>
-          {turnstileSiteKey && <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" data-size="flexible" />}
+          {turnstileSiteKey && <Turnstile siteKey={turnstileSiteKey} />}
         </div>
 
         {statusMessage && (

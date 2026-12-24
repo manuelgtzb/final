@@ -7,7 +7,7 @@ import { useLanguage } from "./LanguageProvider";
 
 export type Section = "webs" | "videos";
 
-export default function SiteHeader({ active }: { active: Section }) {
+export default function SiteHeader({ active }: { active?: Section }) {
   const { language, toggleLanguage } = useLanguage();
   const t = translations[language];
 

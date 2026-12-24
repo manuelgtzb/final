@@ -81,7 +81,7 @@ export const translations = {
       hint: "Enter at least an email or phone number.", submit: "SEND THE BRIEF",
       success: "Valid form. The next step is to connect it to the API.",
     },
-    footer: { copyright: "© 2026 Roma Digital. All rights reserved.", emailLabel: "Email" },
+    footer: { copyright: "© 2026 Roma Digital. All rights reserved.", terms: "Terms and conditions", privacy: "Privacy notice", emailLabel: "Email" },
     whatsapp: { label: "Chat on WhatsApp", message: "Hi, I need RomaLabs' services.", interest: "I'm interested in:" },
   },
   es: {
@@ -164,7 +164,7 @@ export const translations = {
       hint: "Ingresa al menos un correo electrónico o número de teléfono.", submit: "ENVIAR INFORMACIÓN",
       success: "Formulario válido. El siguiente paso es conectarlo con la API.",
     },
-    footer: { copyright: "© 2026 Roma Digital. Todos los derechos reservados.", emailLabel: "Correo electrónico" },
+    footer: { copyright: "© 2026 Roma Digital. Todos los derechos reservados.", terms: "Términos y condiciones", privacy: "Aviso de privacidad", emailLabel: "Correo electrónico" },
     whatsapp: { label: "Escríbeme por WhatsApp", message: "Hola, necesito los servicios de RomaLabs.", interest: "Me interesa:" },
   },
 } as const;

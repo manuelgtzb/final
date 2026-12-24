@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CONTACT_EMAIL, INSTAGRAM_URL, TIKTOK_URL, whatsappUrl } from "../pricing";
 import { translations } from "../translations";
 import { useLanguage } from "./LanguageProvider";
@@ -12,7 +13,11 @@ export default function SiteFooter() {
     <>
       <footer className="footer">
         <a href="#" className="footerLogo"><img src="/Romafooter.png" alt="Roma Digital" /></a>
-        <p>{t.footer.copyright}</p>
+        <div className="footerCenter">
+          <p>{t.footer.copyright}</p>
+          <Link href="/terminos">{t.footer.terms}</Link>
+          <Link href="/privacidad">{t.footer.privacy}</Link>
+        </div>
         <div className="footerSocials">
           <a href="https://discord.com/users/779824297530097675" target="_blank" rel="noreferrer" className="socialRound" aria-label="Discord">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">

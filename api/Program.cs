@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Threading.RateLimiting;
+using LandingFinal.Api.Legal;
 using LandingFinal.Api.Models;
 using LandingFinal.Api.Options;
 using LandingFinal.Api.Services;
@@ -64,7 +65,9 @@ builder.Services.AddHttpClient("Turnstile", client =>
     client.Timeout = TimeSpan.FromSeconds(10);
 });
 
+builder.Services.AddTransient<ResendEmailSender>();
 builder.Services.AddTransient<IContactEmailService, ContactEmailService>();
+builder.Services.AddTransient<TermsAcceptanceEmailService>();
 builder.Services.AddTransient<ITurnstileService, TurnstileService>();
 builder.Services.AddSingleton<IdempotencyService>();
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
@@ -212,6 +215,83 @@ app.MapPost("/api/contact", async (
         code = result.Code,
         message = result.Message,
         emailId = result.StatusCode == 200 ? result.EmailId : null,
+        duplicate = execution.IsDuplicate
+    }, statusCode: result.StatusCode);
+})
+.RequireRateLimiting(ContactRateLimitPolicy);
+
+app.MapPost("/api/terms-acceptance", async (
+    HttpContext httpContext,
+    TermsAcceptanceRequest request,
+    ITurnstileService turnstileService,
+    TermsAcceptanceEmailService emailService,
+    IdempotencyService idempotencyService) =>
+{
+    request.Normalize();
+    var validationErrors = RequestValidator.Validate(request);
+    if (validationErrors.Count > 0)
+    {
+        return Results.ValidationProblem(validationErrors);
+    }
+
+    // Solo se acepta exactamente el texto que la persona tuvo en pantalla
+    if (request.Version != TermsDocument.Version)
+    {
+        return Results.Json(new
+        {
+            success = false,
+            code = "terms_outdated",
+            message = "The terms have changed. Please reload the page and read them again."
+        }, statusCode: StatusCodes.Status409Conflict);
+    }
+
+    if (!Guid.TryParse(httpContext.Request.Headers["Idempotency-Key"].ToString(), out var idempotencyKey))
+    {
+        return Results.ValidationProblem(new Dictionary<string, string[]>
+        {
+            ["idempotencyKey"] = ["A valid Idempotency-Key header is required."]
+        });
+    }
+
+    var folio = idempotencyKey.ToString("N")[..10].ToUpperInvariant();
+    var execution = await idempotencyService.ExecuteAsync(
+        idempotencyKey,
+        request.CreateFingerprint(),
+        async () =>
+        {
+            var turnstileStatus = await turnstileService.ValidateAsync(
+                request.TurnstileToken!,
+                GetClientIp(httpContext),
+                httpContext.RequestAborted);
+
+            if (turnstileStatus == TurnstileValidationStatus.Invalid)
+            {
+                return new ContactOperationResult(400, "turnstile_invalid", "Human verification failed. Please try again.");
+            }
+
+            if (turnstileStatus == TurnstileValidationStatus.Unavailable)
+            {
+                return new ContactOperationResult(500, "verification_unavailable", "Human verification is temporarily unavailable.");
+            }
+
+            var signature = new TermsSignature(request.Name!, request.Email!, request.Language!, DateTimeOffset.UtcNow, folio);
+            var emailResult = await emailService.SendAsync(signature, idempotencyKey, httpContext.RequestAborted);
+
+            return emailResult.Status switch
+            {
+                ContactEmailSendStatus.Sent => new ContactOperationResult(200, "sent", "Acceptance registered successfully."),
+                ContactEmailSendStatus.RateLimited => new ContactOperationResult(429, "rate_limited", "The email provider is temporarily rate limited. Please try again later."),
+                _ => new ContactOperationResult(500, "delivery_failed", "The acceptance could not be registered.")
+            };
+        });
+
+    var result = execution.Result;
+    return Results.Json(new
+    {
+        success = result.StatusCode == 200,
+        code = result.Code,
+        message = result.Message,
+        folio = result.StatusCode == 200 ? folio : null,
         duplicate = execution.IsDuplicate
     }, statusCode: result.StatusCode);
 })

@@ -1,0 +1,312 @@
+.document {
+  overflow-x: clip;
+  background: #08090b;
+}
+
+.intro,
+.summary,
+.sections,
+.accept,
+.question {
+  font-family: var(--font-videos), Arial, Helvetica, sans-serif;
+}
+
+/* El logo va al centro, sobre el destello dorado */
+.intro {
+  padding: 190px 24px 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse 48% 60% at 50% 40%, rgba(215, 170, 85, 0.2), transparent);
+}
+
+.intro img {
+  width: min(420px, 76vw);
+  height: auto;
+}
+
+.intro h1 {
+  margin: 56px 0 0;
+  color: var(--gold-light);
+  font-size: clamp(34px, 4.6vw, 60px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 54ch;
+  margin: 22px 0 0;
+  color: #c9c9c9;
+  font-size: 18px;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.intro small {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sections {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+  list-style: none;
+  counter-reset: section;
+}
+
+.sections > li {
+  padding: 40px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 56px;
+  counter-increment: section;
+}
+
+.sections h2 {
+  margin: 0;
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.sections h2::before {
+  content: counter(section) ". ";
+  color: var(--gold);
+}
+
+.sections p {
+  margin: 0;
+  color: #c9c9c9;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.sections p + p,
+.sections p + ul,
+.sections ul + p {
+  margin-top: 16px;
+}
+
+.sections ul {
+  list-style: disc;
+  margin: 0;
+  padding: 0 0 0 20px;
+  color: #c9c9c9;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.sections ul li {
+  padding-left: 6px;
+}
+
+.sections ul li + li {
+  margin-top: 8px;
+}
+
+.sections ul li::marker {
+  color: var(--gold);
+}
+
+.summary {
+  max-width: 1040px;
+  margin: 0 auto 80px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.summary dt {
+  color: var(--gold-light);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.summary dd {
+  margin: 8px 0 0;
+  color: #d6d6d6;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Firma: nombre, correo, casilla y enviar */
+.accept {
+  max-width: 760px;
+  margin: 60px auto 0;
+  padding: 52px 56px;
+  border-radius: 28px;
+  background: rgba(215, 170, 85, 0.1);
+  scroll-margin-top: 110px;
+}
+
+.accept h2 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.accept p {
+  margin: 16px 0 0;
+  color: #d0d0d0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.accept strong {
+  overflow-wrap: anywhere;
+  color: var(--gold-light);
+}
+
+.accept form {
+  margin-top: 32px;
+  display: grid;
+  gap: 24px;
+}
+
+.nameField {
+  display: grid;
+  gap: 10px;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nameField input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  background: #0d0e10;
+  color: var(--white);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.nameField span {
+  color: #c4c4c4;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.nameField input::placeholder {
+  color: #92949a;
+}
+
+.nameField input:focus-visible,
+.checkField input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.checkField {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 14px;
+  color: var(--white);
+  font-size: 17px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.checkField input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.accept .formError {
+  margin: 0;
+  color: #ff9b8f;
+  font-size: 16px;
+}
+
+.accept button {
+  justify-self: start;
+  min-width: 180px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.accept button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.accept small {
+  color: #b3b3b3;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.accept small a {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.question {
+  padding: 90px 24px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+  background: radial-gradient(ellipse 45% 50% at 50% 50%, rgba(215, 170, 85, 0.13), transparent);
+}
+
+.question h2 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 760px) {
+  .intro {
+    padding: 150px 22px 72px;
+  }
+
+  .intro h1 {
+    margin-top: 42px;
+  }
+
+  .sections > li {
+    padding: 30px 0;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sections p,
+  .sections ul {
+    font-size: 16px;
+  }
+
+  .summary {
+    margin-bottom: 48px;
+    padding: 0 22px;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .accept {
+    margin: 24px 14px 0;
+    padding: 34px 24px;
+    border-radius: 22px;
+  }
+}

@@ -75,6 +75,21 @@ public static class ContactRequestValidator
                 [nameof(request.Email), nameof(request.Phone)]));
         }
 
+        return RequestValidator.ToDictionary(results);
+    }
+}
+
+public static class RequestValidator
+{
+    public static Dictionary<string, string[]> Validate(object request)
+    {
+        var results = new List<ValidationResult>();
+        Validator.TryValidateObject(request, new ValidationContext(request), results, validateAllProperties: true);
+        return ToDictionary(results);
+    }
+
+    public static Dictionary<string, string[]> ToDictionary(IEnumerable<ValidationResult> results)
+    {
         return results
             .SelectMany(result => result.MemberNames.DefaultIfEmpty("request")
                 .Select(member => new { Member = ToCamelCase(member), Message = result.ErrorMessage ?? "Invalid value." }))
