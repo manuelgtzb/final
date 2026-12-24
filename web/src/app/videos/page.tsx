@@ -1,6 +1,7 @@
 "use client";
 
 import BackgroundVideo from "../components/BackgroundVideo";
+import BrandCarousel from "../components/BrandCarousel";
 import CompareSlider from "../components/CompareSlider";
 import { useLanguage } from "../components/LanguageProvider";
 import PlanGrid from "../components/PlanGrid";
@@ -67,6 +68,8 @@ export default function VideosPage() {
           <VfxCompare />
         </div>
       </section>
+
+      <BrandCarousel />
 
       <section id="services" className={`${styles.section} ${styles.glowServices}`}>
         <h2>{c.services.title}</h2>

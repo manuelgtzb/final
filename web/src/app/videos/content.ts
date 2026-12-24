@@ -10,6 +10,7 @@ type VideosContent = {
     real: string; model: string; realAlt: string; modelAlt: string;
     videoTitle: string; videoDescription: string; before: string; after: string; beforeAlt: string; afterAlt: string;
   };
+  brands: string;
   services: { title: string; items: { name: string; description: string; link: string; href: string }[] };
   process: { title: string; steps: { name: string; description: string }[] };
   custom: { title: string; description: string; cta: string };
@@ -39,6 +40,7 @@ export const videosContent: Record<Language, VideosContent> = {
       before: "Antes del VFX", after: "Con VFX",
       beforeAlt: "Toma original: una gorra y un perfume sobre una barra de cocina", afterAlt: "La misma toma con una pared de madera y una segunda gorra agregadas",
     },
+    brands: "Marcas que ya confían en nosotros",
     services: {
       title: "Qué podemos hacer por tu marca",
       items: [
@@ -92,6 +94,7 @@ export const videosContent: Record<Language, VideosContent> = {
       before: "Before VFX", after: "With VFX",
       beforeAlt: "Original clip: a cap and a perfume on a kitchen counter", afterAlt: "The same clip with a wooden wall and a second cap added",
     },
+    brands: "Brands that already trust us",
     services: {
       title: "What we can do for your brand",
       items: [

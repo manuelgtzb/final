@@ -395,6 +395,61 @@
   pointer-events: none;
 }
 
+/* ---- Marcas: carrusel automático ---- */
+.brands {
+  padding: 40px 0 110px;
+  background: #08090b radial-gradient(ellipse 50% 50% at 50% 50%, rgba(215, 170, 85, 0.13), transparent);
+  scroll-margin-top: 60px;
+}
+
+.brands h2 {
+  margin: 0;
+  padding: 0 24px;
+  color: var(--white);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.brandsWindow {
+  margin-top: 60px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.brandsTrack {
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  animation: brandsMove 70s linear infinite;
+}
+
+.brandsWindow:hover .brandsTrack {
+  animation-play-state: paused;
+}
+
+/* La separación va dentro de cada logo para que las dos mitades midan lo mismo */
+.brandsTrack li {
+  flex: none;
+  padding: 0 64px;
+}
+
+.brandsTrack img {
+  display: block;
+  width: auto;
+  height: 190px;
+}
+
+@keyframes brandsMove {
+  to { transform: translateX(-50%); }
+}
+
 /* ---- Servicios ---- */
 .serviceList {
   margin-top: 56px;
@@ -733,7 +788,42 @@
   }
 }
 
+@media (max-width: 900px) {
+  .brands {
+    padding: 20px 0 80px;
+  }
+
+  .brandsWindow {
+    margin-top: 40px;
+  }
+
+  .brandsTrack {
+    animation-duration: 50s;
+  }
+
+  .brandsTrack li {
+    padding: 0 30px;
+  }
+
+  .brandsTrack img {
+    height: 130px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* Sin movimiento: los tres logos quietos y centrados */
+  .brandsTrack {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 0;
+    animation: none;
+  }
+
+  .brandsTrack li[aria-hidden] {
+    display: none;
+  }
+
   .worksTrack,
   .workSlide,
   .worksGlow img,

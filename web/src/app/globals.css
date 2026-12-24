@@ -2117,6 +2117,7 @@ a {
 
 /* Sección de videos */
 .videosPage {
+  background: #08090b; /* evita líneas claras entre secciones */
   overflow-x: clip; /* con "hidden" no funciona el carrusel fijo de trabajos */
 }
 
