@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { CalendarCheck, Clapperboard, CreditCard, MonitorDot } from "lucide-react";
 import ContactForm from "./components/ContactForm";
 import PlanGrid from "./components/PlanGrid";
@@ -31,8 +32,8 @@ export default function Home() {
 
       <section className="hero">
         <div className="heroContent">
-          <h1><span>{t.hero.lineOne}</span>{t.hero.lineTwo}<strong>{t.hero.lineThree}</strong></h1>
-          <p>{t.hero.subtitle}</p>
+          <p className="heroSlogan"><span>{t.hero.lineOne}</span> {t.hero.lineTwo} <strong>{t.hero.lineThree}</strong></p>
+          <h1 className="heroTitle">{t.hero.title}</h1>
           <a href="#prices" className="heroLaunch">{t.hero.launch} →</a>
           <div className="heroActions">
             <a href="#contact" className="btnPrimary">{t.hero.primaryAction} <span>→</span></a>
@@ -45,7 +46,7 @@ export default function Home() {
         <div className="servicesTop">
           <div>
             <p className="sectionTag">{t.services.tag}</p>
-            <h2>{t.services.title}<span>{t.services.titleAccent}</span></h2>
+            <h2>{t.services.title} <span>{t.services.titleAccent}</span></h2>
           </div>
           <p className="servicesIntro">{t.services.intro}</p>
         </div>
@@ -56,7 +57,9 @@ export default function Home() {
               <article className="serviceCard" key={service.title}>
                 <Icon className="serviceIcon" size={28} strokeWidth={1.8} />
                 <h3>{service.title}</h3><p>{service.description}</p>
-                <a href={index >= 2 ? "/videos" : "#contact"} aria-label={`${t.nav.contact}: ${service.title}`}>→</a>
+                {index >= 2
+                  ? <Link href="/videos" aria-label={`${t.services.viewLabel}: ${service.title}`}>→</Link>
+                  : <a href="#contact" aria-label={`${t.nav.contact}: ${service.title}`}>→</a>}
               </article>
             );
           })}
@@ -88,7 +91,7 @@ export default function Home() {
         <div className="pricingTop">
           <div className="pricingHeader">
             <p className="sectionTag">{t.pricing.tag}</p>
-            <h2>{t.pricing.title}<span>{t.pricing.titleAccent}</span></h2>
+            <h2>{t.pricing.title} <span>{t.pricing.titleAccent}</span></h2>
             <p>{t.pricing.intro}</p>
           </div>
           <div className="paymentMethods">
@@ -102,13 +105,13 @@ export default function Home() {
         </div>
 
         <a href="#contact" className="promoBanner">
-          <span className="promoTag">{t.pricing.promo.tag}</span>
+          <span className="promoTag">{t.pricing.promo.tag}</span>{" "}
           <span className="promoMain">
-            <span className="promoPlan">{t.pricing.promo.plan}</span>
-            <strong className="promoPrice">{t.pricing.promo.price}</strong>
-            <s className="promoOldPrice">{t.pricing.promo.oldPrice}</s>
+            <span className="promoPlan">{t.pricing.promo.plan}</span>{" "}
+            <strong className="promoPrice">{t.pricing.promo.price}</strong>{" "}
+            <s className="promoOldPrice">{t.pricing.promo.oldPrice}</s>{" "}
             <span className="promoExtra">{t.pricing.promo.extra}</span>
-          </span>
+          </span>{" "}
           <span className="promoCta">{t.pricing.promo.cta} →</span>
         </a>
 

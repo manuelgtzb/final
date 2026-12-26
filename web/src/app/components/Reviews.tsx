@@ -18,7 +18,8 @@ const reviews = [
 
 function Counter({ number, suffix = "" }: { number: number; suffix?: string }) {
   const element = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(0);
+  // Empieza con el valor real para que esté en el HTML; la cuenta desde 0 corre al aparecer en pantalla
+  const [value, setValue] = useState(number);
 
   useEffect(() => {
     const node = element.current;
@@ -28,7 +29,7 @@ function Counter({ number, suffix = "" }: { number: number; suffix?: string }) {
     const observer = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(animationFrame);
       if (!entry.isIntersecting) {
-        setValue(0);
+        setValue(number);
         return;
       }
 
@@ -40,7 +41,7 @@ function Counter({ number, suffix = "" }: { number: number; suffix?: string }) {
         if (progress < 1) animationFrame = requestAnimationFrame(animate);
       };
       animationFrame = requestAnimationFrame(animate);
-    }, { threshold: 0.4 });
+    }, { threshold: 0 });
 
     observer.observe(node);
     return () => {

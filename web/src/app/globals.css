@@ -177,7 +177,8 @@ a {
   max-width: 710px;
 }
 
-.heroContent h1 {
+.heroContent h1,
+.heroContent .heroSlogan {
   margin: 0;
   font-size: clamp(44px, 5.7vw, 78px);
   line-height: 1.1;
@@ -186,7 +187,8 @@ a {
   color: var(--gold-light);
 }
 
-.heroContent h1 span {
+.heroContent h1 span,
+.heroSlogan span {
   display: block;
   margin-bottom: 18px;
 
@@ -196,7 +198,8 @@ a {
   font-size: 60%;
 }
 
-.heroContent h1 strong {
+.heroContent h1 strong,
+.heroSlogan strong {
   display: block;
   margin-top: 18px;
   color: var(--white);
@@ -208,6 +211,19 @@ a {
   margin: 34px 0;
   font-size: 24px;
   color: var(--muted);
+}
+
+/* La frase grande es el subtítulo; el H1 va debajo con el estilo de texto que ya tenía esa línea */
+.heroSlogan {
+  text-transform: uppercase;
+}
+
+.heroContent .heroTitle {
+  margin: 34px 0;
+  color: var(--muted);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: normal;
 }
 
 .heroActions {
@@ -626,7 +642,8 @@ a {
     padding: 140px 24px 50px;
   }
 
-  .heroContent h1 span {
+  .heroContent h1 span,
+  .heroSlogan span {
     letter-spacing: 8px;
   }
 

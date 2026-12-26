@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./language.css";
 import LanguageProvider from "./components/LanguageProvider";
+import { businessJsonLd, pageMetadata, SITE_URL } from "./seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://romalabs.xyz"),
-  title: "Roma Labs | Páginas web y videos promocionales",
-  description: "Páginas web y videos promocionales para impulsar negocios de Tampico, Ciudad Madero y Altamira. Precios de lanzamiento.",
-  alternates: {
-    canonical: "/",
-  },
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: "Páginas web y videos promocionales en Tampico | RomaLabs",
+    description: "Páginas web y videos promocionales para negocios de Tampico, Ciudad Madero, Altamira y todo México. Conoce los precios de lanzamiento.",
+    path: "/",
+  }),
 
   icons: {
     icon: "/romaIcon.png",
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }} />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

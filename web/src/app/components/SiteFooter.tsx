@@ -12,7 +12,7 @@ export default function SiteFooter() {
   return (
     <>
       <footer className="footer">
-        <a href="#" className="footerLogo"><img src="/Romafooter.png" alt="Roma Digital" /></a>
+        <a href="#" className="footerLogo"><img src="/Romafooter.png" alt="RomaLabs" /></a>
         <div className="footerCenter">
           <p>{t.footer.copyright}</p>
           <Link href="/terminos">{t.footer.terms}</Link>

@@ -11,13 +11,14 @@ export const translations = {
       cta: "Request your video",
     },
     hero: {
-      lineOne: "A WEBSITE", lineTwo: "THAT WORKS", lineThree: "WHILE YOU SLEEP",
-      subtitle: "Websites and promotional videos that move your business forward.", primaryAction: "Let's work together", secondaryAction: "View showcase",
+      lineOne: "A website", lineTwo: "that works", lineThree: "while you sleep",
+      title: "Websites and promotional videos in Tampico", primaryAction: "Let's work together", secondaryAction: "View showcase",
       launch: "LAUNCH PRICES · UP TO 30% OFF",
     },
     services: {
       tag: "SERVICES", title: "Everything you need,", titleAccent: "all in one place.",
-      intro: "Our vision: to be a key piece in the digital growth of businesses, combining websites that convert with promotional videos that get you noticed.",
+      intro: "Our vision: to be a key piece in the digital growth of businesses, combining websites that convert with promotional videos that get you noticed. We work with businesses in Tampico, Ciudad Madero and Altamira, and across Mexico.",
+      viewLabel: "View",
       items: [
         { title: "Landing Pages", description: "High-converting landing pages that turn visitors into customers." },
         { title: "Custom Websites", description: "Fully customized websites built for performance, scalability and style." },
@@ -81,7 +82,7 @@ export const translations = {
       hint: "Enter at least an email or phone number.", submit: "SEND THE BRIEF",
       success: "Valid form. The next step is to connect it to the API.",
     },
-    footer: { copyright: "© 2026 Roma Digital. All rights reserved.", terms: "Terms and conditions", privacy: "Privacy notice", emailLabel: "Email" },
+    footer: { copyright: "© 2026 RomaLabs. All rights reserved.", terms: "Terms and conditions", privacy: "Privacy notice", emailLabel: "Email" },
     whatsapp: { label: "Chat on WhatsApp", message: "Hi, I need RomaLabs' services.", interest: "I'm interested in:" },
   },
   es: {
@@ -94,13 +95,14 @@ export const translations = {
       cta: "Pide tu video",
     },
     hero: {
-      lineOne: "UN SITIO WEB", lineTwo: "QUE TRABAJA", lineThree: "MIENTRAS DUERMES",
-      subtitle: "Páginas web y videos promocionales que impulsan tu negocio.", primaryAction: "Trabajemos juntos", secondaryAction: "Ver proyectos",
+      lineOne: "Un sitio web", lineTwo: "que trabaja", lineThree: "mientras duermes",
+      title: "Páginas web y videos promocionales en Tampico", primaryAction: "Trabajemos juntos", secondaryAction: "Ver proyectos",
       launch: "PRECIOS DE LANZAMIENTO · HASTA 30% DE DESCUENTO",
     },
     services: {
       tag: "SERVICIOS", title: "Todo lo que necesitas,", titleAccent: "en un solo lugar.",
-      intro: "Nuestra visión: ser una pieza clave en el desarrollo digital de los negocios, combinando páginas web que convierten con videos promocionales que hacen que te vean.",
+      intro: "Nuestra visión: ser una pieza clave en el desarrollo digital de los negocios, combinando páginas web que convierten con videos promocionales que hacen que te vean. Trabajamos con negocios de Tampico, Ciudad Madero y Altamira, y también de todo México.",
+      viewLabel: "Ver",
       items: [
         { title: "Landing Pages", description: "Landing pages de alta conversión que transforman visitantes en clientes." },
         { title: "Sitios web personalizados", description: "Sitios totalmente personalizados, creados para ofrecer rendimiento, escalabilidad y estilo." },
@@ -164,7 +166,7 @@ export const translations = {
       hint: "Ingresa al menos un correo electrónico o número de teléfono.", submit: "ENVIAR INFORMACIÓN",
       success: "Formulario válido. El siguiente paso es conectarlo con la API.",
     },
-    footer: { copyright: "© 2026 Roma Digital. Todos los derechos reservados.", terms: "Términos y condiciones", privacy: "Aviso de privacidad", emailLabel: "Correo electrónico" },
+    footer: { copyright: "© 2026 RomaLabs. Todos los derechos reservados.", terms: "Términos y condiciones", privacy: "Aviso de privacidad", emailLabel: "Correo electrónico" },
     whatsapp: { label: "Escríbeme por WhatsApp", message: "Hola, necesito los servicios de RomaLabs.", interest: "Me interesa:" },
   },
 } as const;

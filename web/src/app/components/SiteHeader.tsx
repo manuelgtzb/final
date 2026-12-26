@@ -13,7 +13,7 @@ export default function SiteHeader({ active }: { active?: Section }) {
 
   return (
     <header className="header">
-      <Link href="/" className="logo"><img src="/LogoRoma.png" alt="Roma Labs" /></Link>
+      <Link href="/" className="logo"><img src="/LogoRoma.png" alt="RomaLabs" /></Link>
 
       <nav className="nav sectionNav" aria-label={t.nav.label}>
         <Link href="/" className={active === "webs" ? "active" : ""} aria-current={active === "webs" ? "page" : undefined}>{t.nav.webs}</Link>
